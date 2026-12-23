@@ -67,3 +67,36 @@
     }
   }
 }
+
+@keyframes selectionBoxInline {
+  0% { border-image-outset: 5px 5px 3px 5px; }
+  100% { border-image-outset: 2px 2px 0 2px; }
+}
+
+// %selectionBox for text links that wrap: one box per line.
+// The underline is drawn as a background so it stays behind the corners.
+%selectionBoxInline {
+  padding-bottom: 2px;
+  border: 0 solid transparent;
+  border-image: url($baseurl + '/images/selection-box.svg') 8 8 8 8;
+  border-image-width: 8px;
+  border-image-outset: 2px 2px 0 2px;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  text-decoration-color: transparent;
+  background: linear-gradient(rgb(255, 17, 17), rgb(255, 17, 17)) no-repeat left bottom / 100% 1px;
+  animation: selectionBoxInline 0.75s infinite;
+
+  @media (prefers-reduced-motion) {
+    animation: none;
+  }
+
+  &:hover {
+    text-decoration-color: transparent;
+    background-image: linear-gradient(rgb(255, 115, 115), rgb(255, 115, 115));
+  }
+
+  &:before {
+    content: none;
+  }
+}
