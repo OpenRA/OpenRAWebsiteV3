@@ -30,6 +30,10 @@ button:focus-within,
   @extend %selectionBox;
 }
 
+.site-content a:not([class]):focus {
+  @extend %selectionBoxInline;
+}
+
 html, body {
   font-family: 'Inter', sans-serif;
   font-variant-numeric: slashed-zero;
